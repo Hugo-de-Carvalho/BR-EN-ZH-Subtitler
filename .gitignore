@@ -1,0 +1,10 @@
+uploads/
+output/
+projects/
+config.json
+assets/fonts/*.otf
+assets/fonts/*.ttf
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

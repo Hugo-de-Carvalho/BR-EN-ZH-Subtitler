@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legendador de Vídeo</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Legendador de Vídeo</h1>
+            <p class="subtitle">Legendas em PT, EN e ZH para seus vídeos</p>
+        </header>
+
+        <!-- UPLOAD -->
+        <section id="upload-section">
+            <div id="drop-zone" class="drop-zone">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <p>Arraste um vídeo aqui ou clique para selecionar</p>
+                <p class="hint">MP4, MOV, AVI, MKV, WebM</p>
+                <input type="file" id="file-input" accept="video/*" hidden>
+            </div>
+        </section>
+
+        <!-- PROCESSING -->
+        <section id="processing-section" class="hidden">
+            <div class="processing-card">
+                <div class="spinner"></div>
+                <p id="processing-text">Processando...</p>
+                <div class="progress-bar"><div class="progress-fill"></div></div>
+            </div>
+        </section>
+
+        <!-- EDITOR -->
+        <section id="editor-section" class="hidden">
+            <div class="editor-layout">
+                <div class="video-panel">
+                    <div class="video-wrapper">
+                        <video id="video-player" controls></video>
+                        <div id="safe-zone-guide"></div>
+                        <div id="subtitle-overlay"></div>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <!-- Style panel -->
+                    <div class="style-panel">
+                        <div class="style-header" id="style-toggle">
+                            <span>Estilo</span>
+                            <span class="toggle-arrow">▾</span>
+                        </div>
+                        <div class="style-body" id="style-body">
+                            <div class="style-row">
+                                <label class="checkbox-label"><input type="checkbox" id="lang-pt" checked> PT</label>
+                                <label class="checkbox-label"><input type="checkbox" id="lang-en" checked> EN</label>
+                                <label class="checkbox-label"><input type="checkbox" id="lang-zh" checked> ZH</label>
+                                <label class="checkbox-label"><input type="checkbox" id="uppercase-toggle"> AA</label>
+                            </div>
+
+                            <!-- Per-language controls -->
+                            <div class="lang-style-row" data-lang="pt">
+                                <span class="lang-badge pt">PT</span>
+                                <label>Tam <input type="range" class="lang-size" min="3" max="10" step="0.5" value="5"><span class="lang-size-label">5%</span></label>
+                                <label>Pos <input type="range" class="lang-pos" min="5" max="50" step="1" value="15"><span class="lang-pos-label">15%</span></label>
+                                <label><input type="color" class="lang-color" value="#FFFFFF"></label>
+                            </div>
+                            <div class="lang-style-row" data-lang="en">
+                                <span class="lang-badge en">EN</span>
+                                <label>Tam <input type="range" class="lang-size" min="3" max="10" step="0.5" value="4"><span class="lang-size-label">4%</span></label>
+                                <label>Pos <input type="range" class="lang-pos" min="5" max="50" step="1" value="20"><span class="lang-pos-label">20%</span></label>
+                                <label><input type="color" class="lang-color" value="#FFFFFF"></label>
+                            </div>
+                            <div class="lang-style-row" data-lang="zh">
+                                <span class="lang-badge zh">ZH</span>
+                                <label>Tam <input type="range" class="lang-size" min="3" max="10" step="0.5" value="5"><span class="lang-size-label">5%</span></label>
+                                <label>Pos <input type="range" class="lang-pos" min="5" max="50" step="1" value="26"><span class="lang-pos-label">26%</span></label>
+                                <label><input type="color" class="lang-color" value="#FFFFFF"></label>
+                            </div>
+
+                            <!-- Shared controls -->
+                            <div class="style-row">
+                                <label>Fonte <select id="font-select"><option>Arial</option></select></label>
+                                <label>Peso
+                                    <select id="font-weight">
+                                        <option value="400">Regular</option>
+                                        <option value="700" selected>Bold</option>
+                                        <option value="900">Black</option>
+                                    </select>
+                                </label>
+                                <label>Alinhamento
+                                    <select id="text-align">
+                                        <option value="center" selected>Centro</option>
+                                        <option value="left">Esquerda</option>
+                                        <option value="right">Direita</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="style-row">
+                                <label>Contorno <input type="range" id="outline-width" min="0" max="5" step="0.5" value="2.5"><span id="outline-label">2.5</span></label>
+                                <label class="checkbox-label"><input type="checkbox" id="box-enabled"> Caixa</label>
+                                <label>Opacidade <input type="range" id="box-opacity" min="0.1" max="1" step="0.1" value="0.6" disabled><span id="box-opacity-label">0.6</span></label>
+                                <label><input type="color" id="box-color" value="#000000" disabled></label>
+                            </div>
+                            <div class="style-row">
+                                <label>Duração mín. <input type="range" id="min-duration" min="0" max="1.5" step="0.1" value="0.3"><span id="duration-label">0.3s</span></label>
+                                <label>Animação
+                                    <select id="animation-type">
+                                        <option value="none" selected>Nenhuma</option>
+                                        <option value="fade">Fade</option>
+                                        <option value="pop">Pop</option>
+                                    </select>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Segments -->
+                    <div class="segments-panel">
+                        <div id="segments-list"></div>
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" id="btn-retranscribe">Retranscrever</button>
+                            <button class="btn btn-secondary" id="btn-retranslate">Retraduzir</button>
+                            <button class="btn btn-primary" id="btn-export">Exportar Vídeo</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RENDERING -->
+        <section id="rendering-section" class="hidden">
+            <div class="processing-card">
+                <div class="spinner"></div>
+                <p id="render-text">Renderizando vídeo com legendas...</p>
+                <div class="progress-bar"><div id="render-progress" class="progress-fill"></div></div>
+                <p class="hint" id="render-hint">Isso pode levar alguns minutos</p>
+            </div>
+        </section>
+
+        <!-- DONE -->
+        <section id="done-section" class="hidden">
+            <div class="done-card">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#27ae60" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <h2>Vídeo pronto!</h2>
+                <a id="download-link" class="btn btn-download" href="#">Baixar Vídeo Legendado</a>
+                <div class="done-extras">
+                    <a id="download-ass" class="btn btn-secondary btn-small" href="#">Baixar .ASS</a>
+                    <a id="download-srt" class="btn btn-secondary btn-small" href="#">Baixar .SRT</a>
+                </div>
+                <button class="btn btn-secondary" id="btn-new">Novo Vídeo</button>
+            </div>
+        </section>
+
+        <!-- ERROR -->
+        <section id="error-section" class="hidden">
+            <div class="error-card">
+                <h2>Erro</h2>
+                <p id="error-message"></p>
+                <button class="btn btn-secondary" id="btn-error-back">Voltar</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
