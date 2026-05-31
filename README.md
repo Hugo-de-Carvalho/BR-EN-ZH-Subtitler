@@ -1,4 +1,4 @@
-# Legendador - Multilingual Video Subtitler
+# BR-EN-ZH-Subtitler - Multilingual Video Subtitler
 
 A local web application that takes short vertical videos (PT-BR audio) and produces versions with burned-in subtitles in **Portuguese**, **English**, and **Mandarin Chinese**.
 
